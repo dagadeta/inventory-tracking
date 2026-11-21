@@ -130,7 +130,7 @@ sealed interface UserAccountAction {
 
 private fun Success<UserInfoDto>.toUserInfo() = UserInfo(data.name, data.role.toRole())
 
-private fun UserRoleDto.toRole() =
+fun UserRoleDto.toRole() =
     when (this) {
       UserRoleDto.ADMIN -> UserRole.ADMIN
       UserRoleDto.USER -> UserRole.USER
