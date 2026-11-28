@@ -13,4 +13,12 @@ class GlobalExceptionHandler {
       ProblemDetail.forStatusAndDetail(BAD_REQUEST, ex.message).apply {
         title = "Invalid Sort Parameter"
       }
+
+  @ExceptionHandler(InconsistentRequestException::class)
+  fun handleInconsistentRequest(ex: InconsistentRequestException): ProblemDetail =
+      ProblemDetail.forStatusAndDetail(BAD_REQUEST, ex.message).apply {
+        title = "Inconsistent Request"
+      }
 }
+
+class InconsistentRequestException(message: String) : RuntimeException(message)

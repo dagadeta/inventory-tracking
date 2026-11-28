@@ -35,7 +35,7 @@ class SecurityConfigurationTest {
 
   @Autowired private lateinit var webMvc: MockMvc
 
-  private val inventoryURL = "/api/inventory/items"
+  private val inventoryURL = "/api/inventory/lent-items"
   private val usersURL = "/api/users"
 
   @Test
