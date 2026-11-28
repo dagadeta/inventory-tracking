@@ -2,7 +2,7 @@ package de.dagadeta.inventorytracking.frontend.ui.inventory
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import de.dagadeta.inventorytracking.common.model.InventoryItemDto
+import de.dagadeta.inventorytracking.common.model.LentInventoryItemDto
 import de.dagadeta.inventorytracking.common.model.PageDto
 import de.dagadeta.inventorytracking.frontend.http.API
 import de.dagadeta.inventorytracking.frontend.http.ApiResult.*
@@ -32,7 +32,7 @@ class InventoryViewModel(
             state.update {
               it.copy(items = Page(), errorText = "${result.message} (${result.code})")
             }
-        is Success<PageDto<InventoryItemDto>> ->
+        is Success<PageDto<LentInventoryItemDto>> ->
             state.update { it.copy(items = result.toItems(), errorText = "") }
         Unprivileged ->
             state.update {
@@ -53,7 +53,7 @@ data class InventoryItem(
     val remainingAmount: Int,
 )
 
-private fun Success<PageDto<InventoryItemDto>>.toItems() =
+private fun Success<PageDto<LentInventoryItemDto>>.toItems() =
     Page(
         content = data.content.map { it.toInventoryItem() },
         size = data.page.size,
@@ -62,7 +62,7 @@ private fun Success<PageDto<InventoryItemDto>>.toItems() =
         totalPages = data.page.totalPages,
     )
 
-private fun InventoryItemDto.toInventoryItem() =
+private fun LentInventoryItemDto.toInventoryItem() =
     InventoryItem(
         id = id,
         name = name,

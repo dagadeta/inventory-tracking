@@ -18,7 +18,7 @@ interface API {
       newPassword: String,
   ): ApiResult<ChangePasswordResponseDto>
 
-  suspend fun fetchInventoryItems(): ApiResult<PageDto<InventoryItemDto>>
+  suspend fun fetchInventoryItems(): ApiResult<PageDto<LentInventoryItemDto>>
 
   suspend fun fetchUsers(): ApiResult<PageDto<UserDto>>
 }
@@ -57,9 +57,10 @@ class HttpAPI : API {
     return response
   }
 
-  override suspend fun fetchInventoryItems(): ApiResult<PageDto<InventoryItemDto>> = safeApiCall {
-    client.get("$backendUrl${InventoryItemDto.ENDPOINT}")
-  }
+  override suspend fun fetchInventoryItems(): ApiResult<PageDto<LentInventoryItemDto>> =
+      safeApiCall {
+        client.get("$backendUrl${LentInventoryItemDto.ENDPOINT}")
+      }
 
   override suspend fun fetchUsers(): ApiResult<PageDto<UserDto>> = safeApiCall {
     client.get("$backendUrl${UserDto.ENDPOINT}")
