@@ -1,7 +1,6 @@
 package de.dagadeta.inventorytracking.frontend
 
 import androidx.compose.material3.Text
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onChildren
 import androidx.compose.ui.test.onNodeWithTag
@@ -10,7 +9,6 @@ import de.dagadeta.inventorytracking.frontend.ui.inventory.InventoryItem
 import de.dagadeta.inventorytracking.frontend.ui.users.Page
 import kotlin.test.Test
 
-@OptIn(ExperimentalTestApi::class)
 class PageableListTest {
 
   @Test

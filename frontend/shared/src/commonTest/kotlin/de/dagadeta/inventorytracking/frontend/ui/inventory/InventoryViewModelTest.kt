@@ -1,6 +1,6 @@
 package de.dagadeta.inventorytracking.frontend.ui.inventory
 
-import de.dagadeta.inventorytracking.common.model.InventoryItemDto
+import de.dagadeta.inventorytracking.common.model.LentInventoryItemDto
 import de.dagadeta.inventorytracking.common.model.PageDetailsDto
 import de.dagadeta.inventorytracking.common.model.PageDto
 import de.dagadeta.inventorytracking.frontend.MainDispatcherTest
@@ -44,7 +44,7 @@ class InventoryViewModelTest : MainDispatcherTest(), MokkerySuiteScope {
       fetchInventoryItemsTest(
           Success(
               PageDto(
-                  listOf(InventoryItemDto(1, "Flux Capacitor", 1, 1, 0)),
+                  listOf(LentInventoryItemDto(1, "Flux Capacitor", 1, 1, 0)),
                   PageDetailsDto(1, 2, 3, 4),
               ),
           ),
@@ -68,7 +68,7 @@ class InventoryViewModelTest : MainDispatcherTest(), MokkerySuiteScope {
       )
 
   private fun fetchInventoryItemsTest(
-      loadResult: ApiResult<PageDto<InventoryItemDto>>,
+      loadResult: ApiResult<PageDto<LentInventoryItemDto>>,
       expectedState: InventoryState,
   ) = runTest {
     everySuspend { api.fetchInventoryItems() } returns loadResult
