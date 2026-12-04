@@ -1,10 +1,9 @@
 package de.dagadeta.inventorytracking.backend
 
-import de.dagadeta.inventorytracking.common.model.InventoryItemDto
-import de.dagadeta.inventorytracking.common.model.PageDto
-import de.dagadeta.inventorytracking.common.model.UserDto
+import de.dagadeta.inventorytracking.common.model.*
 import de.dagadeta.inventorytracking.common.model.UserRoleDto.ADMIN
 import io.zonky.test.db.AutoConfigureEmbeddedDatabase
+import java.net.URI
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.Test
@@ -73,10 +72,10 @@ class AppTests {
   }
 
   @Test
-  fun `inventory items can be sorted by totalAmount`() {
+  fun `lent inventory items can be sorted by totalAmount`() {
     client
         .get()
-        .uri("/api/inventory/items?sort=totalAmount,asc")
+        .uri("/api/inventory/lent-items?sort=totalAmount,asc")
         .accept(APPLICATION_JSON)
         .headers { it.setBasicAuth("Admin", "very secret") }
         .exchange()
@@ -84,12 +83,86 @@ class AppTests {
         .isOk
         .expectHeader()
         .contentType(APPLICATION_JSON)
-        .expectBody<PageDto<InventoryItemDto>>()
+        .expectBody<PageDto<LentInventoryItemDto>>()
         .consumeWith {
           val content = it.responseBody!!.content
           assertThat(content).hasSizeGreaterThan(1)
-          assertThat(content).isEqualTo(content.sortedBy(InventoryItemDto::totalAmount))
+          assertThat(content).isEqualTo(content.sortedBy(LentInventoryItemDto::totalAmount))
         }
+  }
+
+  @Test
+  fun `inventory items support CRUD operations`() {
+    var createdUri: URI? = null
+    var createdItem: EditableInventoryItemDto? = null
+
+    // create
+    val newItem = NewInventoryItemDto("Flux Capacitor", 1)
+    client
+        .post()
+        .uri("/api/inventory/editable-items")
+        .contentType(APPLICATION_JSON)
+        .body(newItem)
+        .headers { it.setBasicAuth("Admin", "very secret") }
+        .exchange()
+        .expectStatus()
+        .isCreated
+        .expectBody<EditableInventoryItemDto>()
+        .consumeWith {
+          createdUri = it.responseHeaders.location
+          createdItem = it.responseBody
+        }
+
+    val createdItemPath = createdUri!!.path
+    assertThat(createdItemPath).matches("/api/inventory/editable-items/\\d")
+    assertThat(createdItemPath).endsWith("${createdItem!!.id}")
+    assertThat(createdItem!!.id).isGreaterThan(0L)
+    assertThat(createdItem!!.name).isEqualTo(newItem.name)
+    assertThat(createdItem!!.totalAmount).isEqualTo(newItem.totalAmount)
+
+    // read
+    client
+        .get()
+        .uri(createdItemPath)
+        .accept(APPLICATION_JSON)
+        .headers { it.setBasicAuth("Admin", "very secret") }
+        .exchange()
+        .expectStatus()
+        .isOk
+        .expectBody<EditableInventoryItemDto>()
+        .consumeWith { assertThat(it.responseBody).isEqualTo(createdItem) }
+
+    // update
+    val updatedItem = createdItem!!.copy(name = "Flux Capacitor Mk II", totalAmount = 2)
+    client
+        .put()
+        .uri(createdItemPath)
+        .contentType(APPLICATION_JSON)
+        .body(updatedItem)
+        .headers { it.setBasicAuth("Admin", "very secret") }
+        .exchange()
+        .expectStatus()
+        .isOk
+        .expectBody<EditableInventoryItemDto>()
+        .consumeWith { assertThat(it.responseBody).isEqualTo(updatedItem) }
+
+    // delete
+    client
+        .delete()
+        .uri(createdItemPath)
+        .headers { it.setBasicAuth("Admin", "very secret") }
+        .exchange()
+        .expectStatus()
+        .isOk
+
+    client
+        .get()
+        .uri(createdItemPath)
+        .accept(APPLICATION_JSON)
+        .headers { it.setBasicAuth("Admin", "very secret") }
+        .exchange()
+        .expectStatus()
+        .isNotFound
   }
 
   @Test

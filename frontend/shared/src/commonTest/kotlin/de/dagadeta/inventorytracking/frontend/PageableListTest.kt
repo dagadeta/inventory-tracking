@@ -5,7 +5,7 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onChildren
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.v2.runComposeUiTest
-import de.dagadeta.inventorytracking.common.model.InventoryItemDto
+import de.dagadeta.inventorytracking.common.model.LentInventoryItemDto
 import de.dagadeta.inventorytracking.common.model.PageDto
 import de.dagadeta.inventorytracking.frontend.http.ApiResult
 import de.dagadeta.inventorytracking.frontend.http.fakeAPI
@@ -35,7 +35,7 @@ class PageableListTest {
       PageableList(
           header = "Header",
           fetchItems = {
-            ApiResult.Error("error message", 42) as ApiResult<PageDto<InventoryItemDto>>
+            ApiResult.Error("error message", 42) as ApiResult<PageDto<LentInventoryItemDto>>
           },
           describeItem = { "${it.name}: ${it.totalAmount}" },
       )

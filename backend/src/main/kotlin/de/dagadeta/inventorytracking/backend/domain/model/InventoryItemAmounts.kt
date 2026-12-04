@@ -7,3 +7,14 @@ data class InventoryItemAmounts(
     val lentAmount: Int = 0,
     val remainingAmount: Int = totalAmount - lentAmount,
 )
+
+data class NewInventoryItem(
+    val name: String,
+    val amount: Int,
+)
+
+data class EditableInventoryItem(
+    val id: Long,
+    val name: String,
+    val amount: Int,
+)
