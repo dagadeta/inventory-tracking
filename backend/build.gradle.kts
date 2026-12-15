@@ -75,3 +75,18 @@ tasks {
   }
   named<JavaExec>("bootRun") { workingDir = file(rootDir) }
 }
+
+// force kotlin-compiler-embeddable for the ktfmt worker to use an older Kotlin version since ktfmt
+// Gradle plugin version 0.29.0 was built against that and fails running with Kotlin version 2.5
+configurations
+    .matching { it.name.startsWith("ktfmt") }
+    .configureEach {
+      resolutionStrategy.eachDependency {
+        if (
+            requested.group == "org.jetbrains.kotlin" &&
+                requested.name == "kotlin-compiler-embeddable"
+        ) {
+          useVersion("2.4.21")
+        }
+      }
+    }
