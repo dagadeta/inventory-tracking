@@ -1,5 +1,3 @@
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
-
 plugins {
   alias(libs.plugins.kotlinMultiplatform)
   alias(libs.plugins.kotlinxSerialization)
@@ -9,7 +7,7 @@ plugins {
 kotlin {
   jvm()
 
-  @OptIn(ExperimentalWasmDsl::class) wasmJs { browser() }
+  wasmJs { browser() }
 
   sourceSets {
     commonMain.dependencies { implementation(libs.ktor.serialization.kotlinx.json) }

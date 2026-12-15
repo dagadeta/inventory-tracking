@@ -1,5 +1,4 @@
 import dev.mokkery.verify.VerifyMode.Companion.exhaustive
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 plugins {
   alias(libs.plugins.kotlinMultiplatform)
@@ -11,7 +10,6 @@ plugins {
 }
 
 kotlin {
-  @OptIn(ExperimentalWasmDsl::class)
   wasmJs {
     browser {
       testTask {
