@@ -53,7 +53,6 @@ kotlin {
     }
     wasmJsMain.dependencies { implementation(libs.ktor.client.js) }
     jvmMain.dependencies { implementation(libs.ktor.client.java) }
-    jvmTest.dependencies { implementation(compose.desktop.currentOs) }
   }
 }
 
