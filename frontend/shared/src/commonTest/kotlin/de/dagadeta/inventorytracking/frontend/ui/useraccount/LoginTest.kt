@@ -13,7 +13,6 @@ import de.dagadeta.inventorytracking.frontend.userHans
 import io.kotest.matchers.shouldBe
 import kotlin.test.Test
 
-@OptIn(ExperimentalTestApi::class)
 class LoginTest {
   @Test
   fun `with empty credentials, text fields are empty`() = runComposeUiTest {

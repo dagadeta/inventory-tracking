@@ -1,6 +1,9 @@
 package de.dagadeta.inventorytracking.frontend.ui.useraccount
 
-import androidx.compose.ui.test.*
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.v2.runComposeUiTest
 import de.dagadeta.inventorytracking.frontend.ui.useraccount.UserAccountAction.*
 import de.dagadeta.inventorytracking.frontend.userHans
@@ -8,7 +11,6 @@ import io.kotest.matchers.shouldBe
 import kotlin.test.Test
 import kotlinx.coroutines.test.TestResult
 
-@OptIn(ExperimentalTestApi::class)
 class UserAccountTest {
 
   @Test

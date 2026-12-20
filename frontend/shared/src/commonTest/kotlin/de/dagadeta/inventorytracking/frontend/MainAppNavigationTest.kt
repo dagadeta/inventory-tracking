@@ -1,7 +1,6 @@
 package de.dagadeta.inventorytracking.frontend
 
 import androidx.compose.ui.semantics.SemanticsProperties.StateDescription
-import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher.Companion.expectValue
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.onNodeWithTag
@@ -13,7 +12,6 @@ import de.dagadeta.inventorytracking.frontend.ui.users.UsersState
 import kotlin.test.Test
 import kotlinx.coroutines.test.TestResult
 
-@OptIn(ExperimentalTestApi::class)
 class MainAppNavigationTest {
 
   @Test

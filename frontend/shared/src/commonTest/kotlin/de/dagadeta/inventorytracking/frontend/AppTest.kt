@@ -1,8 +1,11 @@
 package de.dagadeta.inventorytracking.frontend
 
 import androidx.compose.ui.semantics.SemanticsProperties.EditableText
-import androidx.compose.ui.test.*
 import androidx.compose.ui.test.SemanticsMatcher.Companion.expectValue
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.text.AnnotatedString
 import de.dagadeta.inventorytracking.frontend.ui.useraccount.loginButtonTag
@@ -11,7 +14,6 @@ import de.dagadeta.inventorytracking.frontend.ui.useraccount.passwordTag
 import de.dagadeta.inventorytracking.frontend.ui.useraccount.userNameTag
 import kotlin.test.Test
 
-@OptIn(ExperimentalTestApi::class)
 class AppTest : MainDispatcherTest() {
   @Test
   fun `shows Login when no credentials are provided`() = runComposeUiTest {

@@ -8,7 +8,6 @@ import androidx.compose.ui.text.AnnotatedString
 import io.kotest.matchers.shouldBe
 import kotlin.test.Test
 
-@OptIn(ExperimentalTestApi::class)
 class ChangePasswordTest {
   @Test
   fun `the change password form is initialized with empty text fields`() = runComposeUiTest {
