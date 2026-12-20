@@ -1,8 +1,8 @@
 package de.dagadeta.inventorytracking.frontend.ui.useraccount
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -13,9 +13,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction.Companion.Done
 import androidx.compose.ui.text.input.ImeAction.Companion.Next
-import androidx.compose.ui.text.input.KeyboardType.Companion.Password
 import androidx.compose.ui.text.input.KeyboardType.Companion.PersonName
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -33,7 +31,7 @@ fun Login(
     credentials: Credentials,
 ) {
   var userName by remember { mutableStateOf("") }
-  var password by remember { mutableStateOf("") }
+  val password = rememberTextFieldState()
 
   Column(
       modifier = Modifier.padding(horizontal = 16.dp),
@@ -62,30 +60,20 @@ fun Login(
 
     Spacer(modifier = Modifier.height(16.dp))
 
-    OutlinedTextField(
-        value = password,
-        onValueChange = { password = it },
-        singleLine = true,
-        label = { Text("Password") },
-        visualTransformation = PasswordVisualTransformation(),
-        keyboardOptions =
-            KeyboardOptions(
-                keyboardType = Password,
-                imeAction = Done,
-            ),
-        keyboardActions =
-            KeyboardActions(
-                onDone = { onAction(LoginAction(userName, password)) },
-            ),
+    PasswordTextField(
+        state = password,
+        labelText = "Password",
+        keyboardImeAction = Done,
+        onKeyboardAction = { onAction(LoginAction(userName, password.text.toString())) },
         modifier = Modifier.fillMaxWidth().testTag(passwordTag),
     )
 
     Spacer(modifier = Modifier.height(32.dp))
 
     Button(
-        onClick = { onAction(LoginAction(userName, password)) },
+        onClick = { onAction(LoginAction(userName, password.text.toString())) },
         modifier = Modifier.fillMaxWidth().testTag(loginButtonTag),
-        enabled = userName.isNotBlank() && password.isNotBlank(),
+        enabled = userName.isNotBlank() && password.text.isNotBlank(),
     ) {
       Text(text = "Log in")
     }

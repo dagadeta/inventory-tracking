@@ -1,19 +1,15 @@
 package de.dagadeta.inventorytracking.frontend.ui.useraccount
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction.Companion.Done
 import androidx.compose.ui.text.input.ImeAction.Companion.Next
-import androidx.compose.ui.text.input.KeyboardType.Companion.Password
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
@@ -30,10 +26,10 @@ fun ChangePassword(
     onSubmitClick: (currentPassword: String, newPassword: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-  var currentPassword by remember { mutableStateOf("") }
-  var newPassword by remember { mutableStateOf("") }
-  var newPasswordRepeated by remember { mutableStateOf("") }
-  val submitEnabled = newPassword.appliesToRules(newPasswordRepeated)
+  val currentPassword = rememberTextFieldState()
+  val newPassword = rememberTextFieldState()
+  val newPasswordRepeated = rememberTextFieldState()
+  val submitEnabled = newPassword.text.appliesToRules(newPasswordRepeated.text)
 
   Column(modifier = modifier) {
     Text(
@@ -42,53 +38,30 @@ fun ChangePassword(
         fontWeight = FontWeight.Bold,
         modifier = Modifier.testTag(changePasswordHeaderTag),
     )
-
-    OutlinedTextField(
-        value = currentPassword,
-        onValueChange = { currentPassword = it },
-        singleLine = true,
-        label = { Text("Current Password") },
-        visualTransformation = PasswordVisualTransformation(),
-        keyboardOptions =
-            KeyboardOptions(
-                keyboardType = Password,
-                imeAction = Next,
-            ),
+    PasswordTextField(
+        state = currentPassword,
+        labelText = "Current Password",
+        keyboardImeAction = Next,
         modifier = Modifier.fillMaxWidth().testTag(currentPasswordTag),
     )
     Spacer(modifier = Modifier.height(10.dp))
-    OutlinedTextField(
-        value = newPassword,
-        onValueChange = { newPassword = it },
-        singleLine = true,
-        label = { Text("New Password") },
-        visualTransformation = PasswordVisualTransformation(),
-        keyboardOptions =
-            KeyboardOptions(
-                keyboardType = Password,
-                imeAction = Next,
-            ),
+    PasswordTextField(
+        state = newPassword,
+        labelText = "New Password",
+        keyboardImeAction = Next,
         modifier = Modifier.fillMaxWidth().testTag(newPasswordTag),
     )
     Spacer(modifier = Modifier.height(10.dp))
-    OutlinedTextField(
-        value = newPasswordRepeated,
-        onValueChange = { newPasswordRepeated = it },
-        singleLine = true,
-        label = { Text("Repeat New Password") },
-        visualTransformation = PasswordVisualTransformation(),
-        keyboardOptions =
-            KeyboardOptions(
-                keyboardType = Password,
-                imeAction = Done,
-            ),
-        keyboardActions =
-            KeyboardActions(
-                onDone = { if (submitEnabled) onSubmitClick(currentPassword, newPassword) },
-            ),
+    PasswordTextField(
+        state = newPasswordRepeated,
+        labelText = "Repeat New Password",
+        keyboardImeAction = Done,
+        onKeyboardAction = {
+          if (submitEnabled)
+              onSubmitClick(currentPassword.text.toString(), newPassword.text.toString())
+        },
         modifier = Modifier.fillMaxWidth().testTag(newPasswordRepeatedTag),
     )
-
     Spacer(modifier = Modifier.height(16.dp))
 
     Row(
@@ -102,7 +75,7 @@ fun ChangePassword(
       }
       Spacer(Modifier.width(8.dp))
       Button(
-          onClick = { onSubmitClick(currentPassword, newPassword) },
+          onClick = { onSubmitClick(currentPassword.text.toString(), newPassword.text.toString()) },
           modifier = Modifier.testTag(submitButtonTag),
           enabled = submitEnabled,
       ) {
@@ -112,4 +85,4 @@ fun ChangePassword(
   }
 }
 
-private fun String.appliesToRules(repeated: String) = isNotBlank() && this == repeated
+private fun CharSequence.appliesToRules(repeated: CharSequence) = isNotBlank() && this == repeated

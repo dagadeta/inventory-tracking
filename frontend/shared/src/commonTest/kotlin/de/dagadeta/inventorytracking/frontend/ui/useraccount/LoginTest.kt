@@ -1,6 +1,7 @@
 package de.dagadeta.inventorytracking.frontend.ui.useraccount
 
 import androidx.compose.ui.semantics.SemanticsProperties.EditableText
+import androidx.compose.ui.semantics.SemanticsProperties.IsPasswordObfuscated
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.SemanticsMatcher.Companion.expectValue
 import androidx.compose.ui.test.v2.runComposeUiTest
@@ -58,7 +59,7 @@ class LoginTest {
   }
 
   @Test
-  fun `the entered password is hidden`() = runComposeUiTest {
+  fun `the entered password is obfuscated`() = runComposeUiTest {
     setContent {
       Login(
           onAction = {},
@@ -67,7 +68,7 @@ class LoginTest {
     }
 
     onNodeWithTag(passwordTag).performTextInput("secret")
-    onNodeWithTag(passwordTag).assert(expectValue(EditableText, AnnotatedString("••••••")))
+    onNodeWithTag(passwordTag).assert(expectValue(IsPasswordObfuscated, true))
     onNodeWithTag(hintTextTag).assertDoesNotExist()
   }
 
